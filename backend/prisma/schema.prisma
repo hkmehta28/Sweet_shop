@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("USER") // "USER" or "ADMIN"
+  createdAt DateTime @default(now())
+}
+
+model Sweet {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String
+  price     Float
+  quantity  Int
+  image     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Optional but good for Purchase/Restock logs
+model InventoryLog {
+    id        Int      @id @default(autoincrement())
+    sweetId   Int
+    action    String   // "PURCHASE" or "RESTOCK"
+    quantity  Int
+    createdAt DateTime @default(now())
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  userId    Int?        // Optional, can be null for guest checkout
+  guestName String?
+  total     Float
+  status    String      @default("PENDING") // PENDING, COMPLETED, CANCELLED
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  sweetId   Int
+  sweetName String
+  price     Float
+  quantity  Int
+}
