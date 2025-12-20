@@ -10,7 +10,7 @@
     "start": "node dist/server.js",
     "dev": "ts-node src/server.ts",
     "build": "prisma generate && tsc",
-    "migrate": "prisma migrate dev"
+    "migrate": "prisma migrate deploy"
   },
   "dependencies": {
     "@prisma/client": "^5.0.0",
