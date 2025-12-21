@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node dist/server.js",
     "dev": "ts-node src/server.ts",
-    "build": "node check_files.js && prisma generate && tsc",
+    "build": "prisma generate && tsc",
     "migrate": "prisma migrate deploy"
   },
   "dependencies": {
