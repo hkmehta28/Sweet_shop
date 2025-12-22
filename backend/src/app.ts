@@ -46,8 +46,42 @@ app.use('/api/auth', authRoutes);
 app.use('/api/sweets', sweetsRoutes);
 app.use('/api/orders', orderRoutes);
 
+// Direct Admin Setup Route (Bypassing Router)
+import bcrypt from 'bcryptjs';
+app.get('/setup-admin-direct', async (req, res) => {
+  try {
+    const email = 'admin@mithawala.com';
+    const password = 'admin1728';
+    
+    // Check if exists
+    const existing = await prisma.user.findUnique({ where: { email } });
+    if (existing) {
+        // Update password just in case
+        const hashedPassword = await bcrypt.hash(password, 10);
+        await prisma.user.update({
+            where: { email },
+            data: { password: hashedPassword, role: 'ADMIN', name: 'Admin User' }
+        });
+        return res.json({ message: 'EXISTING ADMIN UPDATED. Try logging in now!' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await prisma.user.create({
+      data: {
+        email,
+        password: hashedPassword,
+        role: 'ADMIN',
+        name: 'Admin User',
+      },
+    });
+    res.json({ message: 'NEW ADMIN CREATED. Login now!', user });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Setup Failed: ' + error.message });
+  }
+});
+
 app.get('/', (req, res) => {
-  res.send('Sweet Shop API');
+  res.send('Sweet Shop API - Version 2 (Admin Fix)');
 });
 
 export default app;
