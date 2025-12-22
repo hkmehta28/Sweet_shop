@@ -26,12 +26,10 @@ const Menu: React.FC = () => {
   const fetchSweets = async () => {
     setLoading(true);
     try {
-    try {
       const res = await client.get('/sweets');
       setSweets(res.data || []);
     } catch (err) {
       console.error('API Error', err);
-      // setSweets([]); 
     } finally {
         setLoading(false);
     }
