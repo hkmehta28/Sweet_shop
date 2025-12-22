@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import client from '../api/client';
-import { fallbackSweets } from '../fallbackData';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
@@ -28,14 +27,10 @@ const Home: React.FC = () => {
     setLoading(true);
     try {
       const res = await client.get('/sweets');
-      if (res.data && res.data.length >= 5) {
-          setSweets(res.data);
-      } else {
-          setSweets(fallbackSweets);
-      }
+      setSweets(res.data || []);
     } catch (err) {
-      console.error('API Error, using fallback', err);
-      setSweets(fallbackSweets);
+      console.error('API Error', err);
+      // setSweets([]); // Optional: clear sweets on error, but keeping previous state or empty is fine.
     } finally {
         setLoading(false);
     }
