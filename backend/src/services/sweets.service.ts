@@ -1,6 +1,10 @@
 import { prisma } from '../db';
+import { uploadImage } from '../config/cloudinary';
 
 export const createSweet = async (data: any) => {
+  if (data.image && data.image.startsWith('data:image')) {
+      data.image = await uploadImage(data.image);
+  }
   return await prisma.sweet.create({ data });
 };
 
@@ -19,6 +23,9 @@ export const getSweets = async (search?: string) => {
 };
 
 export const updateSweetDetails = async (id: number, data: any) => {
+  if (data.image && data.image.startsWith('data:image')) {
+      data.image = await uploadImage(data.image);
+  }
   return await prisma.sweet.update({
     where: { id },
     data
