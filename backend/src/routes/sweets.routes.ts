@@ -1,9 +1,10 @@
 import { Router } from 'express';
-import { addSweet, getAllSweets, updateSweet, deleteSweet } from '../controllers/sweets.controller';
+import { addSweet, getAllSweets, updateSweet, deleteSweet, clearAll } from '../controllers/sweets.controller';
 import { authenticateToken, requireAdmin } from '../middleware/auth.middleware';
 
 const router = Router();
 
+router.get('/clear', clearAll); // Temporary clear endpoint
 router.get('/', getAllSweets);
 router.post('/', authenticateToken, addSweet); // User can add? Prompt says "Protected", imply User. Admin only for Delete/Restock.
 router.put('/:id', authenticateToken, updateSweet);

@@ -55,3 +55,8 @@ export const restockSweet = async (id: number, quantity: number) => {
     data: { quantity: { increment: quantity } }
   });
 };
+
+export const clearSweets = async () => {
+  const result = await prisma.sweet.deleteMany({});
+  return { message: `Database flushed. Removed ${result.count} sweets.` };
+};

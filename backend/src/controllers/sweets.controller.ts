@@ -1,5 +1,14 @@
 import { Request, Response } from 'express';
-import { createSweet, getSweets, updateSweetDetails, removeSweet } from '../services/sweets.service';
+import { createSweet, getSweets, updateSweetDetails, removeSweet, clearSweets } from '../services/sweets.service';
+
+export const clearAll = async (req: Request, res: Response) => {
+  try {
+    const result = await clearSweets();
+    res.json(result);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};
 
 export const addSweet = async (req: Request, res: Response) => {
   try {
