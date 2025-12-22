@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const client = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://sweet-shop-backend-a94t.onrender.com/api',
+  // Force using the working backend URL (ignoring Vercel env var for now)
+  baseURL: 'https://sweet-shop-backend-a94t.onrender.com/api',
   headers: {
     'Content-Type': 'application/json',
   },
