@@ -34,7 +34,14 @@ const Cart: React.FC = () => {
     } catch (err: any) {
         console.error(err);
         const errorMessage = err.response?.data?.error || 'Failed to place order. Please try again.';
-        alert(errorMessage);
+        
+        if (errorMessage.includes('no longer available') || errorMessage.includes('Insufficient stock')) {
+            if (confirm(`${errorMessage}\n\nYour cart seems to have outdated items. Would you like to clear the cart and start fresh?`)) {
+                clearCart();
+            }
+        } else {
+            alert(errorMessage);
+        }
     }
   };
 
