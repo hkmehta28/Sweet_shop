@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const client = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:4000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://sweet-shop-backend-a94t.onrender.com/api',
   headers: {
     'Content-Type': 'application/json',
   },
