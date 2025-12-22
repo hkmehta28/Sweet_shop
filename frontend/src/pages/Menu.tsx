@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import client from '../api/client';
-import { fallbackSweets } from '../fallbackData';
 import { useCart } from '../context/CartContext';
 import { useSearch } from '../context/SearchContext';
 
@@ -27,15 +26,12 @@ const Menu: React.FC = () => {
   const fetchSweets = async () => {
     setLoading(true);
     try {
+    try {
       const res = await client.get('/sweets');
-      if (res.data && res.data.length >= 5) {
-          setSweets(res.data);
-      } else {
-          setSweets(fallbackSweets);
-      }
+      setSweets(res.data || []);
     } catch (err) {
-      console.error('API Error, using fallback', err);
-      setSweets(fallbackSweets);
+      console.error('API Error', err);
+      // setSweets([]); 
     } finally {
         setLoading(false);
     }
