@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node dist/server.js",
     "dev": "ts-node src/server.ts",
-    "build": "prisma generate && tsc && npm run seed",
+    "build": "prisma generate && tsc",
     "migrate": "prisma migrate deploy",
     "seed": "ts-node scripts/create-admin.ts"
   },

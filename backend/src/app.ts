@@ -16,9 +16,14 @@ app.use(cors({
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
     
-    if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+    // Normalize origins (remove trailing slashes for comparison)
+    const normalizedOrigin = origin.replace(/\/$/, '');
+    const normalizedAllowed = allowedOrigins.map(o => o?.replace(/\/$/, ''));
+
+    if (normalizedAllowed.includes(normalizedOrigin) || normalizedAllowed.includes('*')) {
       callback(null, true);
     } else {
+      console.log('Blocked CORS origin:', origin); // Log blocked origin
       callback(new Error('Not allowed by CORS'));
     }
   },
